@@ -23,40 +23,44 @@ Object oZoomJugador is a cWebView
     Set piMaxWidth to 1024
 
     Object oliga_DD is a cligaDataDictionary
-    End_Object 
+    End_Object
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
-    End_Object 
+        Set DDO_Server to oliga_DD
+    End_Object
 
     Object ojugador_DD is a cjugadorDataDictionary
-        Set DDO_Server To oequipo_DD
-    End_Object 
+        Set DDO_Server to oequipo_DD
+    End_Object
 
-    Set Main_DD To ojugador_DD
-    Set Server  To ojugador_DD
-
+    Set Main_DD to ojugador_DD
+    Set Server  to ojugador_DD
 
     Object oWebMainPanel is a cWebPanel
         Set piColumnCount to 12
         WebSetResponsive piColumnCount rmMobile to 4
-    Object oBtnSelectPosicion is a cWebButton
-        Set psCaption to "Posiciones"
-        Set piColumnSpan to 4
-        Set piColumnIndex to 0
 
-        Procedure OnClick
-            WebRegisterPath ntNavigateForward oSelectPosicion
-            Send NavigatePath
-        End_Procedure
-    End_Object
+        WebRegisterPath ntNavigateForward oSelectPosicion
+        // ToDo: Fill in the from-child parent Select view object name for navigate forward
+        WebRegisterPath ntNavigateForward oSelectEquipo
+
+        Object oBtnSelectPosicion is a cWebButton
+            Set psCaption to "Posiciones"
+            Set piColumnSpan to 4
+            Set piColumnIndex to 0
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+        End_Object
+
         Object ojugadorID is a cWebForm
             Entry_Item jugador.ID
             Set piColumnSpan to 2
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID"
-        End_Object 
+        End_Object
 
         Object ojugadorNombre is a cWebForm
             Entry_Item jugador.Nombre
@@ -64,7 +68,7 @@ Object oZoomJugador is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nombre"
-        End_Object 
+        End_Object
 
         Object ojugadorApellido is a cWebForm
             Entry_Item jugador.Apellido
@@ -72,7 +76,7 @@ Object oZoomJugador is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Apellido"
-        End_Object 
+        End_Object
 
         Object ojugadorNacionalidad is a cWebForm
             Entry_Item jugador.Nacionalidad
@@ -80,7 +84,7 @@ Object oZoomJugador is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nacionalidad"
-        End_Object 
+        End_Object
 
         Object oequipoID is a cWebForm
             Entry_Item equipo.ID
@@ -90,14 +94,11 @@ Object oZoomJugador is a cWebView
             Set psLabel to "EquipoID"
             Set pbPromptButton to True
 
-// ToDo: Fill in the from-child parent Select view object name for navigate forward
-            WebRegisterPath ntNavigateForward oSelectEquipo
-
             Procedure OnPrompt
                 Send NavigatePath
             End_Procedure
-        End_Object 
-    End_Object 
+        End_Object
+    End_Object
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -108,18 +109,17 @@ Object oZoomJugador is a cWebView
             Procedure OnClick
                 Send Request_Save
             End_Procedure
-
-        End_Object 
+        End_Object
 
         Object oEditBtn is a cWebMenuItem
             Set psCSSClass to "WebEditMenuItem"
             Set psCaption to "Edit"
+
             Procedure OnClick
                 Send ChangeEditMode True
                 Send SetActionButtons
             End_Procedure
-
-        End_Object 
+        End_Object
 
         Object oDeleteBtn is a cWebMenuItem
             Set psCSSClass to "WebDeleteMenuItem"
@@ -129,19 +129,18 @@ Object oZoomJugador is a cWebView
             Procedure OnClick
                 Send Request_Delete
             End_Procedure
-
-        End_Object 
+        End_Object
 
         Object oCancelChangesBtn is a cWebMenuItem
             Set psCSSClass to "WebIcon_Refresh"
             Set psCaption to "Clear Changes"
             Set peActionDisplay to adMenu
+
             Procedure OnClick
                 Send RefreshRecord
             End_Procedure
-
-        End_Object 
-    End_Object 
+        End_Object
+    End_Object
 
     Procedure SetActionButtons
         tWebNavigateData NavigateData
@@ -193,11 +192,9 @@ Object oZoomJugador is a cWebView
                 Case Break
 
             Case Else // must be nfUndefined
-
         Case End
 
         Send SetActionButtons
-
     End_Procedure
 
-End_Object 
+End_Object

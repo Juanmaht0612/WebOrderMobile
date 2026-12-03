@@ -7,11 +7,23 @@ Register_Object oDashboard
 Object oApplication is a cApplication
 End_Object
 
-Object oWebApp is a cWebapp
+Object oWebApp is a cwebapp
     Set psTheme to "Df_Material"
     Set peAlignView to alignCenter
     Set psApplicationTitle to "Web Order Mobile"
 
-    Object oViewStack is a cWebviewStack
+    Object oViewStack is a cWebViewStack
     End_Object
+
+    Use SelectEntrenador.wo
+    Use SelectEquipo.wo
+    Use SelectLiga.wo
+    Use ZoomEntrenador.wo
+    Use ZoomJugador.wo
+    Use ZoomJugadorPosicion.wo
+    Use ZoomPosicion.wo
+    Use SelectJugador.wo
+    Use SelectPosicion.wo
+    Use ZoomLiga.wo
+    Use ZoomEquipo.wo
 End_Object

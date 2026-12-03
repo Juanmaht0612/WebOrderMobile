@@ -339,6 +339,7 @@ Object oDashboard is a cWebView
                         Object SelectLiga is a cWidgetTile
                             Set piColumnSpan to 4
                             Set piRowSpan to 2
+                            Set psCaption to "Liga"
                         End_Object
                         
                         Object SelectEquipo is a cWidgetTile
@@ -346,6 +347,7 @@ Object oDashboard is a cWebView
                             Set piColumnIndex to 4
                             Set piColumnSpan to 4
                             Set piRowSpan to 2
+                            Set psCaption to "Equipo"
                         End_Object
                         
                         Object SelectJugador is a cWidgetTile
@@ -353,18 +355,21 @@ Object oDashboard is a cWebView
                             Set piColumnIndex to 8
                             Set piColumnSpan to 4
                             Set piRowSpan to 2
+                            Set psCaption to "Jugador"
                         End_Object
                         
                         Object SelectEntrenador is a cWidgetTimezone
                             Set piColumnIndex to 12
                             Set piColumnSpan to 4
                             Set piRowSpan to 2
+                            Set psCaption to "Entrenador"
                         End_Object
                         
                         Object SelectPosicion is a cWidgetList
                             Set piColumnSpan to 6
                             Set piRowSpan to 5
                             Set piRowIndex to 2
+                            Set psCaption to "Posicion"
                         End_Object
                         
                         Object oCustomers is a cWidgetList
@@ -373,6 +378,7 @@ Object oDashboard is a cWebView
                             Set piRowSpan to 5
                             Set psDataSet to "Customers"
                             Set piRowIndex to 2
+                            Set pbVisible to False
                         End_Object
                         
                         Object oTimeWidget2 is a cWidgetTimezone
@@ -381,6 +387,7 @@ Object oDashboard is a cWebView
                             Set piRowSpan to 2
                             Set piRowIndex to 2
                             Set psTimezoneKey to "Eastern Standard Time"
+                            Set pbVisible to False
                         End_Object
                         
                         Object oButtonInternalNav is a cWidgetButton
@@ -389,6 +396,7 @@ Object oDashboard is a cWebView
                             Set piRowSpan to 1
                             Set piRowIndex to 4
                             Set psAction to "CustomerQuery"
+                            Set pbVisible to False
                         End_Object
                         
                         Object oButtonExternalNav is a cWidgetButton
@@ -399,12 +407,14 @@ Object oDashboard is a cWebView
                             Set psUrl to "https://www.dataflex.dev/"
                             Set peNavType to btNewTab
                             Set psTitle to "DataFlex"
+                            Set pbVisible to False
                         End_Object
                         
                         Object oChart is a cWidgetChart
                             Set piColumnSpan to 12
                             Set piRowSPan to 6
                             Set piRowIndex to 7
+                            Set pbVisible to False
                         End_Object
 
                     End_Object
